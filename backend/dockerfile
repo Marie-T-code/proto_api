@@ -1,0 +1,16 @@
+FROM continuumio/miniconda3
+
+COPY environment.yml .
+
+RUN conda env create -f environment.yml
+
+# Dossier de travail
+WORKDIR /app
+
+COPY . /app
+
+# Donner les droits d'exécution au script
+RUN chmod +x /app/entrypoint.sh
+
+# Lancer l'app via le script (avec conda activé)
+ENTRYPOINT ["/app/entrypoint.sh"]

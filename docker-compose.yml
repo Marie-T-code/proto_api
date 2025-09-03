@@ -1,0 +1,13 @@
+version: "3.9"
+
+services:
+  backend:
+    container_name: trajets_api
+    build:
+      context: ./backend
+    volumes:
+      - ./backend:/app
+    working_dir: /app
+    ports:
+      - "8000:8000"  # L'API sera accessible sur http://localhost:8000
+    
